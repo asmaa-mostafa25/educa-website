@@ -1,0 +1,754 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+
+    background-color: #050526;
+   
+}
+header{
+     width: 100%;
+    position: fixed;  
+    top: 0;            
+    left: 0;   
+    z-index: 1000;
+    background-color: azure;
+  
+}
+.flex{
+    position: relative;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    align-items: center;
+
+}
+
+header .flex a{
+    text-decoration: none;
+    text-transform: capitalize;
+      color: #000;
+      padding: 5px;
+  
+}
+
+.navbar{
+    display: flex;
+    gap:10px;
+    transition: 0.3s ease;
+    
+  
+}
+.navbar a:hover{
+    color: #162cbf;
+
+}
+#menu-btn{
+    cursor: pointer;
+    display: none;
+}
+.home{
+ padding-top:15px ;
+}
+ .home .row {
+    display: flex;
+
+    align-items: center;          
+    flex-wrap: wrap-reverse;
+    justify-content: center;
+    width: 100%;
+    padding: 0 5%;
+
+    min-height: 80vh;
+    gap: 2rem;
+   
+}
+
+.content {
+    flex: 1 1 40rem;
+ 
+text-align: left;
+  margin-top: 1rem;
+    text-align: center;
+
+     font-size: 50px;       
+   
+}
+
+.content h3{
+    color: white;
+    font-size: 7rem;
+}
+span {
+    color: #7e82dd;
+    text-transform: capitalize;
+    font-size: 7rem;
+
+}
+ .btn{
+    margin-top: 20px;
+    
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 5rem;
+    justify-content: center;
+    align-items: center;
+    background-color: #53b1df;
+padding: 1rem  2rem;
+   
+    cursor: pointer;
+    transition: 0.3s ease;
+
+
+}
+.btn:hover{
+  color: #162cbf;
+
+    background-color: #cfd1e4;
+
+}
+.content,.home .row .image {
+    flex: 1 1 40rem;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+}
+img {
+  max-width: 100%;
+
+height: auto;
+width: 500px;
+height: 500px;
+
+}
+.count{
+  position: relative;
+  top: -85px;
+
+}
+.count .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  justify-content: center; /* يوسط الأعمدة */
+  margin: 0 auto;
+  padding: 40px 40px ;
+
+}
+ 
+
+.count .box-container .box {
+  position: relative;
+  background: #dedde9;   /* لون فاتح */
+  border-radius: 30px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* اسرع */
+}
+
+.count .box-container .box::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgb(177, 169, 169);
+  z-index: -1;
+  transition: top 0.2s ease; /* اسرع */
+}
+
+.count .box-container .box:hover::before {
+  top: 0; /* ينزل بسرعة */
+}
+
+.count .box-container .box:hover {
+  transform: scale(1.05); /* تكبير بسيط */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+
+@keyframes fad{
+  0%{
+    opacity: 0;
+    transform: translateY(50px) scale(0.8);
+  }
+  100%{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+
+  }
+}
+.count .box-container .box:nth-child(1) { animation-delay: 0.2s; }
+.count .box-container .box:nth-child(2) { animation-delay: 0.4s; }
+.count .box-container .box:nth-child(3) { animation-delay: 0.6s; }
+.count .box-container .box:nth-child(4) { animation-delay: 0.8s; }
+
+
+.count .box-container .box i{
+  font-size: 5rem;
+  color:#0c4dda;
+}
+.count .box-container .box .content2{
+  /* margin-left: 30px; */
+}
+.count .box-container .box .content2 h3{
+  font-size: 2rem;
+  color:#282c4e;
+
+  margin-bottom: 0.5rem;
+
+}
+.count .box-container .box .content2 p{
+  font-size: 1.6rem;
+  color: #4d20cb;
+  text-transform: capitalize;
+}
+.about {
+  display: flex;
+  justify-content: center; /* يوسط محتوى القسم أفقياً */
+  align-items: center;     /* يوسط محتوى القسم رأسياً */
+  min-height: 60vh;        /* ارتفاع القسم تقريبا منتصف الصفحة */
+  text-align: center;
+}
+
+.about .row {
+  display: flex;
+  flex-wrap: wrap;         /* يتحركون لصفوف جديدة لو الشاشة ضيقة */
+  align-items: center;     /* يوسط الصورة والنص رأسياً */
+  gap: 2rem;               /* مسافة بين الصورة والنص */
+  justify-content: center; /* يوسط العناصر داخل الصف */
+  max-width: 1200px;       /* عرض أقصى */
+  margin: 0 auto;
+}
+
+.about .row .image,
+.about .row .content {
+  flex: 1 1 400px;         /* كل عنصر ياخد مساحة مناسبة */
+}
+
+.about .row .image img {
+  width: 100%;
+  
+}
+.about .row .content {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  
+
+}
+
+ h2 {
+  font-size: 80px;
+  color: rgb(219, 189, 189);
+  margin-bottom: 1rem;
+}
+
+.pag {
+  font-size: 1.6rem;
+  color: #ddd;
+  margin-bottom: 1.5rem;
+}
+.courses {
+  margin-top: 200px;
+}
+
+.heading {
+  padding: 20px;
+  margin-bottom: 1.5rem; /* صححت الفاصلة */
+  text-align: center;
+  font-size: 5rem;
+  color: hsl(0, 0%, 100%);
+  text-transform: uppercase;
+}
+
+.heading span {
+  padding: 30px;
+  color: #0b3691;
+}
+.courses .swiper{
+  width: fit-content;
+  max-width: 100%;
+  margin-inline:auto ;
+  padding-inline: 1rem;
+}
+ .course-slider{
+  width: 70%;
+  text-align: center;
+ }
+
+/* طبق الخصائص على swiper-slide بدل slide */
+.courses .swiper-slide {
+
+  justify-content: center;
+  width: 22rem;
+  text-align: center;
+  width: 22rem;
+  background-color: white;
+  border-radius: 1.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 1rem;
+}
+
+.courses .swiper-slide img {
+  width: 100%;
+  height: 18rem;
+   object-fit: cover;
+  border-radius: 1.5rem;
+}
+
+.courses .swiper-slide h3 {
+  margin: 1.5rem 0;
+  font-size: 1.5rem;
+  color: rgb(57, 56, 148);
+  text-transform: capitalize;
+}
+
+.courses .swiper-slide p {
+  line-height: 2;
+  font-size: 1.3rem;
+  color: #0c4dda;
+}
+.teachers {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.teachers .heading {
+  
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.teachers .heading span {
+
+  color: #0b3691;
+}
+
+.teacherslide {
+  width: 90%;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.teachers .swiper-slide {
+  position: relative;
+  width: 25rem;
+ 
+  border-radius: 1rem;
+  text-align: center;
+
+  overflow: hidden;
+}
+
+.teachers .swiper-slide img {
+  width: 100%;
+  height: 28rem;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.teachers .swiper-slide h3 {
+  margin-top: 0.1rem;
+  font-size: 1.8rem;
+  color: white;
+}
+
+.teachers .swiper-slide .share {
+  position: absolute;
+  top: 50%;
+  left: 30%;
+  transform: translate(-50%, -50%) translateX(-100%);
+  display: flex;
+  gap: 1rem;
+  transition: transform 0.5s ease;
+}
+
+.teachers .swiper-slide:hover .share {
+  transform: translate(-40%, -40%) translateX(0);
+}
+
+.teachers .swiper-slide .share a {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  line-height: 3.5rem;
+  border-radius: 50%;
+  background-color: white;
+  color: #000;
+  text-align: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 30px;
+}
+
+.teachers .swiper-slide .share a:hover {
+  background-color: #0c4dda;
+  color: #53b1df;
+}
+
+
+
+.reviews-slider .slide{
+  width: 35rem;
+ 
+  border-radius: 2rem;
+  background-color: lightcyan;
+  padding: 2rem;
+  margin-bottom: 4rem;
+  user-select: none;
+
+}
+
+.reviews-slider .slide p{
+  line-height: 2;
+  font-size: 1.7rem;
+  color: rgb(50, 148, 148);
+}
+.reviews-slider .slide .user{
+display: flex;
+align-items: center;
+gap: 1.5rem;
+}
+.reviews-slider .slide .user img{
+  height: 7rem;
+  width: 7rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.reviews-slider .slide .user h3{
+  
+  font-size: 2rem;
+  color: rgb(76, 52, 194);
+  
+  
+}
+.reviews-slider .slide .stars i{
+  font-size: 1.5rem;
+  color:green ;
+}
+.reviews-slider{
+  width: 90%;
+}
+.contact{
+  width: 95%;
+ 
+  margin: 0 auto;
+  max-width: 1200px;
+  
+}
+.contact .row {
+  display: flex;
+  align-items: center;     /* يخليهم في نفس الخط العمودي */
+  justify-content: center; /* يخليهم في النص */
+  flex-wrap: wrap;         /* لو الشاشة صغيرة ينزلوا تحت بعض */
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.contact .row .image {
+  flex: 1 1 300px;   
+  /* display: flex;
+  justify-content: center; */
+}
+
+.contact .row .image img {
+  max-width: 100%;   
+  height: 500px;    
+  object-fit: contain;
+}
+
+.contact .row form {
+  flex: 1 1 350px;  
+}
+.contact .row form .box{
+ 
+  width: 100%;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  border-radius: .5rem;
+  background-color:white;
+  font-size: 1.7rem;
+  color: #775bc9;
+  padding: 1rem;
+  text-decoration: none;
+
+}
+.contact .row form span{
+  font-size: 1.6rem;
+  color: white;
+}
+.contact .row form  .radio{
+  margin-top: 1rem;
+  
+
+}
+.contact .row form  .radio label{
+    font-size: 1.4rem;
+  color: white;
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.contact .row form  .radio #famale{
+
+  margin-left: 2rem;
+}
+.contact .row form  .radio  input{
+  appearance:none;
+  height: 1rem;
+  width:1rem ;
+  background-color: #53b1df;
+  cursor: pointer;
+
+
+}
+.contact .row form  .radio  input:checked{
+  background-color:black;
+  border-radius: 5rem;
+
+
+}
+
+.contact .row form  .radio #male:checked ~label[for="male"]{
+  color: blue;
+
+}
+
+
+.contact .row form  .radio #famale:checked ~label[for="famale"]{
+  color: blue;
+
+}
+.footer{
+ border-radius: 20px;
+  background-color: #105e6c;
+  text-align: center;
+  padding: 20px;
+}
+.footer .share a{
+  
+  text-decoration: none;
+  margin:0 .4rem ;
+  height: 4rem;
+  width:4rem ;
+  line-height: 4rem;
+  border-radius: 50%;
+  font-size: 2rem;
+  color: white;
+  background-color: #53b1df;
+}
+.footer .share a:hover{
+  background-color: #0c4dda;
+}
+.footer .credi{
+  padding: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top:.1rem solid wheat ;
+  font-size: 1rem;
+  color: white;
+}
+.footer .credi span{
+  font-size: 1rem;
+  color: #0c4dda;
+
+}
+
+
+
+
+
+
+
+
+@media (max-width:991px) {
+
+#menu-btn{
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.5s ease;
+}
+#menu-btn.fa-times{
+    transform: rotate(45deg);
+}
+
+.navbar {
+    max-height: 0;           
+    overflow: hidden;        
+    opacity: 0;               
+    position: absolute;
+    text-align: center;
+    transition: all 0.5s ease-in-out;
+
+    flex-direction: column;
+    top: 99%; left: 0; right: 0;
+    gap: 10px;
+    color: #faf3f3;
+    border-top: 2px solid white;
+    border-bottom: 2px wheat;
+    background-color: #d3d3e3;
+}
+
+.navbar.active {
+    max-height: 300px;       
+    opacity: 1;              
+}
+  .home .row {
+
+    text-align: center;
+  }
+  .home .row .content{
+   
+    justify-content: center;
+    text-align: center;
+  }
+
+  .home .row .content h3 {
+    font-size: 5rem;
+  }
+
+  .home .row .content span {
+    font-size: 4rem;
+  }
+
+  .home .row .content .btn {
+    margin-bottom: 2rem;
+  }
+
+  .home .row .image img {
+    width: 100%;   
+    max-width: 700px;
+    height: auto;    
+    margin: 0 auto; 
+    display: block;
+  }
+
+.about  {
+  display: flex;
+flex-direction: column;
+}
+
+}
+
+@media(max-width:450px){
+
+}
+@media(min-width:768px) and (max-width: 1280px)  {
+   
+   .home .row .content h3 {
+    font-size: 6rem;  
+  }
+
+  .home .row .content span {
+    font-size: 4.5rem;
+  }
+
+ .home .row .content {
+    
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+
+
+}
+
+ .home .row .image img {
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+  }
+
+}
+/* نعمل animation اسمها fadeInUp */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px); /* يبدأ أسفل شوية */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);    /* يرجع مكانه الطبيعي */
+  }
+}
+
+/* نطبقها على النص */
+.home .row .content h3,
+.home .row .content span,
+.home .row .content .btn {
+  opacity: 0;                   /* يبدأ مخفي */
+  animation: fadeInUp 1s ease forwards; /* مدة ثانية، forwards يحافظ على الحالة */
+}
+
+/* لو حابة تعمل تأخير لكل عنصر */
+.home .row .content h3 {
+  animation-delay: 0.2s;
+}
+
+.home .row .content span {
+  animation-delay: 0.5s;
+}
+
+.home .row .content .btn {
+  animation-delay: 0.8s;
+}
+
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .home .row {
+  
+    text-align: center;
+  }
+
+  .home .row .content h3 {
+    font-size: 6rem;  
+  }
+
+  .home .row .content span {
+    font-size: 4.5rem;
+  }
+   .home .row .content .btn{
+    position: absolute;
+    
+    left: 38%;
+bottom: -70%; }
+
+
+
+   
+  }
+
+  .home .row .image img {
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+  }
+
+.count .box-container {
+    
+         margin-top: 4%;        /* مسافة بينهم */
+  }
+
+  .count .box-container .box {
+    width: 100%;   /* يخليهم أعرض شوية */
+    max-width: 400px;
+  }
+
+
+
+
+
